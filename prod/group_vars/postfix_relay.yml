@@ -1,0 +1,5 @@
+postfix_env_overrides:
+  mydomain: "domain.org"
+  myhostname: "postfix"
+  smtpd_tls_key_file: /etc/ssl/postfix/private/postfix.key
+  smtpd_tls_cert_file: /etc/ssl/postfix/certs/postfix.cer

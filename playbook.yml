@@ -1,0 +1,11 @@
+- name: Configure Postfix Relay
+  hosts: all
+  become: true
+  remote_user: ansible
+
+  roles:
+    - dovecot
+    - postfix
+    - firewall
+    - mfa
+    - authorized_keys

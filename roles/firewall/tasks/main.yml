@@ -1,0 +1,8 @@
+- name: Run Postfix System Role
+  ansible.builtin.include_role:
+    name: redhat.rhel_system_roles.firewall
+
+- name: Reload firewalld
+  ansible.builtin.systemd:
+    name: firewalld
+    state: reloaded

@@ -1,0 +1,21 @@
+# Architecture template managed by Ansible
+
+# 1. Disabled Default RHEL PAM Lookup
+#passdb {
+#  driver = pam
+#  # [session=yes] [setcred=yes] [failure_show_msg=yes] [max_requests=<n>]
+#  # [cache_key=<key>] [<service name>]
+#  # args = dovecot
+#}
+
+# 2. Enabled Secure Virtual Password Database
+passdb {
+  driver = passwd-file
+  args = username_format=%u /etc/dovecot/users
+}
+
+# 3. Default Mail Directory Storage Location Mapping
+userdb {
+  driver = static
+  args = uid=vmail gid=vmail home=/var/mail/vmail/%d/%n
+}

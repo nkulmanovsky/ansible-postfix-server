@@ -1,0 +1,51 @@
+ssh_users:
+  - nkulmanovsky
+
+administrators:
+  - nkulmanovsky
+
+postfix_global_defaults:
+  myorigin: $mydomain
+  inet_interfaces: all
+  inet_protocols: ipv4
+  recipient_delimiter: +
+  relayhost: "[domain.mail.protection.outlook.com]:25"
+  mynetworks: 127.0.0.0/8
+  smtpd_sasl_type: dovecot
+  smtpd_sasl_path: private/auth
+  smtpd_sasl_auth_enable: "yes"
+  smtpd_relay_restrictions: permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
+  smtp_tls_CAfile: /etc/pki/tls/certs/ca-bundle.crt
+  smtpd_tls_security_level: may
+  smtpd_tls_auth_only: "yes"
+  smtp_tls_security_level: verify
+  smtp_tls_session_cache_database: lmdb:/var/lib/postfix/smtp_scache
+  debug_peer_level: 2
+  smtp_tls_loglevel: 1
+  smtpd_tls_loglevel: 1
+  alias_maps: lmdb:/etc/aliases
+  alias_database: lmdb:/etc/aliases
+  local_recipient_maps: proxy:unix:passwd.byname $alias_maps
+  mydestination: $myhostname, localhost.$mydomain, localhost, $mydomain
+
+firewall:
+  - set_default_zone: drop
+  - zone: internal
+    state: enabled
+    masquerade: no
+    runtime: true
+    permanent: true
+    service: submission
+    source:
+      - 192.168.0.0/16
+      - 10.2.2.0/24
+      - 10.3.3.0/24
+      - 10.4.4.0/24
+
+  - zone: drop
+    state: enabled
+    runtime: true
+    permanent: true
+    interface: ens33
+
+#  - previous: replaced # Uncomment to reset firewall to defaults

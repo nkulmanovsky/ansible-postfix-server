@@ -1,0 +1,64 @@
+- name: Install Dovecot
+  ansible.builtin.dnf:
+    name: dovecot
+    state: present
+
+- name: Ensure vmail Group Exists
+  ansible.builtin.group:
+    name: vmail
+    gid: 5000
+    state: present
+
+- name: Ensure vmail User Exists
+  ansible.builtin.user:
+    name: vmail
+    uid: 5000
+    group: vmail
+    shell: /sbin/nologin
+    create_home: true
+    home: /var/mail/vmail
+
+- name: Create Dovecot Virtual Users Database File
+  ansible.builtin.copy:
+    dest: /etc/dovecot/users
+    content: "smtp:{{ sasl_smtp_password }}::::::\n"
+    owner: root
+    group: dovecot
+    mode: '0640'
+  notify: Restart Dovecot
+
+- name: Copy auth-system.conf.ext
+  ansible.builtin.copy:
+    src: auth-system.conf.ext
+    dest: /etc/dovecot/conf.d/auth-system.conf.ext
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Dovecot
+
+- name: Copy 10-master.conf
+  ansible.builtin.copy:
+    src: 10-master.conf
+    dest: /etc/dovecot/conf.d/10-master.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Dovecot
+
+- name: Copy 10-auth.conf
+  ansible.builtin.copy:
+    src: 10-auth.conf
+    dest: /etc/dovecot/conf.d/10-auth.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Dovecot
+
+- name: Copy dovecot.conf
+  ansible.builtin.copy:
+    src: dovecot.conf
+    dest: /etc/dovecot/dovecot.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Dovecot

@@ -1,0 +1,68 @@
+- name: Ensure Postfix Certs Directory Exists
+  ansible.builtin.file:
+    path: /etc/ssl/postfix/certs
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Ensure Postfix Private Directory Exists
+  ansible.builtin.file:
+    path: /etc/ssl/postfix/private
+    state: directory
+    owner: root
+    group: root
+    mode: '0700'
+
+- name: Copy SMTPD Certificate
+  ansible.builtin.copy:
+    src: /home/ansible/tls/postfix.cer
+    dest: /etc/ssl/postfix/certs/postfix.cer
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Postfix
+
+- name: Copy SMTPD Private Key
+  ansible.builtin.copy:
+    src: /home/ansible/tls/postfix.key
+    dest: /etc/ssl/postfix/private/postfix.key
+    owner: root
+    group: root
+    mode: '0600'
+  notify: Restart Postfix
+
+- name: Run Postfix System Role
+  ansible.builtin.include_role:
+    name: redhat.rhel_system_roles.postfix
+  vars:
+    postfix_conf: "{{ postfix_global_defaults | combine(postfix_env_overrides) }}"
+
+- name: Copy master.cf
+  ansible.builtin.copy:
+    src: master.cf
+    dest: /etc/postfix/master.cf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Postfix
+
+- name: Create SASL SMTP User
+  ansible.builtin.user:
+    name: smtp
+    password: "{{ sasl_smtp_password }}"
+    shell: /sbin/nologin
+    create_home: false
+
+- name: Set Postmaster Address
+  ansible.builtin.copy:
+    src: aliases
+    dest: /etc/aliases
+    owner: root
+    mode: '644'
+  register: alias_file_updated
+
+- name: Recompile Postfix Alias Database
+  ansible.builtin.command: newaliases
+  when: alias_file_updated.changed
+  notify: Restart Postfix
