@@ -14,11 +14,11 @@ Use the command below at the root of this repository on a control node to run th
 Each env directory will has its own group\_vars for environment specific overrides. 
 
 ```
-postfix\\\\\\\_env\\\\\\\_overrides:
+postfix_env_overrides:
   mydomain: "domain.org"
   myhostname: "postfix"
-  smtpd\\\\\\\_tls\\\\\\\_key\\\\\\\_file: /etc/ssl/postfix/private/postfix.key
-  smtpd\\\\\\\_tls\\\\\\\_cert\\\\\\\_file: /etc/ssl/postfix/certs/postfix.cer
+  smtpd_tls_key_file: /etc/ssl/postfix/private/postfix.key
+  smtpd_tls_cert_file: /etc/ssl/postfix/certs/postfix.cer
 ```
 
 ### Rotating TLS Keys and Certificates
