@@ -27,5 +27,5 @@ The Postfix submission service is configured to use TLS for encryption in transi
 
 ### Configuring Clients 
 
-Clients should be configured to send outbound mail to postfix-server-hostname:587 and will need to supply the smtp username and password which is a regular system account.
+Clients should be configured to send outbound mail to the postfix server on port 587 and will need to supply the smtp username and password which is a regular system account.
 
