@@ -4,7 +4,7 @@ The purpose of this project is to automate the configuration of a RHEL10 Postfix
 
 ## Configuring the Server
 
-The `main.cf` configuration file is defined using `group_vars/all/all.yml` in postfix\_global\_defaults and the host firewall is configured at `group_vars/all/all.yml` in firewall.
+The `main.cf` configuration file is defined using `group_vars/all/all.yml` in `postfix_global_defaults` and the host firewall is configured at `group_vars/all/all.yml` in `firewall`.
 
 Use the command below at the root of this repository on a control node to run the playbook.
 `ansible-playbook -i <env>/hosts.yml playbook.yml`
